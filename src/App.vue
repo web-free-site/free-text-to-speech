@@ -16,10 +16,14 @@ import SiteFooter from './components/SiteFooter.vue';
 import HomeSeoSection from './components/HomeSeoSection.vue';
 import AdBanner from './components/AdBanner.vue';
 import ads from '../public/ads.json';
+import {
+  DEFAULT_DEMO_TEXT,
+  FAQ_ITEMS,
+  PAGE_H1,
+  PAGE_TAGLINE,
+} from './content/homepage-seo-content.js';
 
-const text = ref(
-  'Hello! Welcome to Free Text to Speech. Type anything here, pick a voice, and listen in your browser.'
-);
+const text = ref(DEFAULT_DEMO_TEXT);
 const lastGeneration = ref(null);
 const isPlaying = ref(false);
 const currentChunkIndex = ref(-1);
@@ -201,11 +205,11 @@ onUnmounted(() => {
   <div class="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 dark:from-gray-900 dark:via-blue-950/30 dark:to-gray-800 transition-colors duration-300 pb-16 sm:pb-4">
     <header class="sticky top-0 z-50 backdrop-blur-xl bg-white/80 dark:bg-gray-900/80 border-b border-gray-200/50 dark:border-gray-700/50">
       <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h1 class="text-lg sm:text-xl font-bold text-blue-900 dark:text-blue-300">
-            <a href="/" class="hover:opacity-90">Free Text to Speech</a>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold text-blue-900 dark:text-blue-300 leading-snug">
+            <a href="/" class="hover:opacity-90">{{ PAGE_H1 }}</a>
           </h1>
-          <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400">Piper TTS in your browser — no upload, WAV export</p>
+          <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400">{{ PAGE_TAGLINE }}</p>
         </div>
         <div class="flex items-center gap-2">
           <ThemeToggle />
@@ -317,7 +321,8 @@ onUnmounted(() => {
           </div>
 
           <p class="text-xs text-gray-500 dark:text-gray-400">
-            Voices load from Hugging Face on first use and cache locally. English and French commercial-use models only.
+            Voice models download on first use and stay in your browser cache. English and French options
+            only.
           </p>
         </div>
 
@@ -340,31 +345,10 @@ onUnmounted(() => {
         >
           <h2 id="faq-heading" class="text-lg font-semibold !mt-0">Frequently asked questions</h2>
           <dl>
-            <dt class="font-medium mt-4">Is my text sent to a server for speech synthesis?</dt>
-            <dd class="text-sm">
-              No. Piper runs locally in your browser after voice models download from Hugging Face. Your
-              passage is not uploaded for TTS processing.
-            </dd>
-            <dt class="font-medium mt-4">Which voices can I use?</dt>
-            <dd class="text-sm">
-              English (LJ Speech and Joe) and French (MLS), selected from Piper’s commercial-use list. Use
-              preview to hear each voice before generating long text.
-            </dd>
-            <dt class="font-medium mt-4">Can I download the audio as a file?</dt>
-            <dd class="text-sm">
-              Yes. After generation finishes, use Download WAV to save a 16-bit PCM WAV file named
-              speech.wav.
-            </dd>
-            <dt class="font-medium mt-4">Do I need an account or API key?</dt>
-            <dd class="text-sm">
-              No sign-up is required. The tool is free to use in a modern browser with JavaScript enabled.
-            </dd>
-            <dt class="font-medium mt-4">Can I use the WAV in commercial projects?</dt>
-            <dd class="text-sm">
-              It depends on the voice license and your use case. See
-              <a href="/about/" class="text-blue-600 dark:text-blue-400">About</a> and Piper’s commercial-use
-              documentation before publishing paid or monetized content.
-            </dd>
+            <template v-for="(item, index) in FAQ_ITEMS" :key="item.question">
+              <dt class="font-medium" :class="index === 0 ? 'mt-0' : 'mt-4'">{{ item.question }}</dt>
+              <dd class="text-sm">{{ item.answer }}</dd>
+            </template>
           </dl>
         </section>
       </div>

@@ -3,28 +3,34 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Free Text to Speech — Browser Piper TTS, WAV Download, No Sign-Up</title>
+    <title>Free Text to Speech — Read Text Aloud Online and Download WAV, No Sign-Up</title>
     <meta
       name="description"
-      content="Free text to speech in your browser with Piper neural voices. English and French, speed control, play and download WAV — no account or API key."
+      content="Read text aloud in your browser with free neural voices in English and French. Adjust speed, listen instantly, and download a WAV file—no account or API key required."
     />
     <link rel="canonical" href="https://free-text-to-speech.web-free.site/" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Free Text to Speech — Piper Browser TTS &amp; WAV Download" />
+    <meta
+      property="og:title"
+      content="Free Text to Speech — Read Text Aloud Online and Download WAV, No Sign-Up"
+    />
     <meta
       property="og:description"
-      content="Turn text into natural speech in your browser. Piper voices in English and French, adjustable speed, free WAV export — no sign-up."
+      content="Read text aloud in your browser with free neural voices in English and French. Adjust speed, listen instantly, and download a WAV file—no account or API key required."
     />
     <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="https://free-text-to-speech.web-free.site/" />
     <meta property="og:site_name" content="Free Text to Speech" />
     <meta property="og:image" content="https://free-text-to-speech.web-free.site/og-default.svg" />
-    <meta property="og:image:alt" content="Free Text to Speech — browser-based Piper TTS" />
+    <meta property="og:image:alt" content="Free Text to Speech — read text aloud in the browser" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Free Text to Speech — Piper in the Browser" />
+    <meta
+      name="twitter:title"
+      content="Free Text to Speech — Read Text Aloud Online and Download WAV, No Sign-Up"
+    />
     <meta
       name="twitter:description"
-      content="Neural text to speech with English and French Piper voices. Play in the tab and download WAV free."
+      content="Free neural voices in English and French, adjustable speed, and WAV download in your browser—no sign-up."
     />
     <meta name="twitter:image" content="https://free-text-to-speech.web-free.site/og-default.svg" />
     <script type="application/ld+json">
@@ -36,7 +42,7 @@
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Web browser",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "description": "Browser-based Piper text-to-speech with WAV export and commercial-use English and French voices.",
+        "description": "In-browser text-to-speech with Piper neural voices, adjustable speed, and free WAV download for English and French.",
         "browserRequirements": "Requires JavaScript. Downloads voice models to IndexedDB."
       }
     </script>
@@ -47,42 +53,50 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is my text sent to a server for speech synthesis?",
+            "name": "Does this site upload my text to generate speech?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Piper runs locally in your browser after voice models download from Hugging Face. Your passage is not uploaded for TTS processing."
+              "text": "Speech is synthesized on your device in a Web Worker. Voice model files are downloaded from Hugging Face the first time you pick a voice, then cached in IndexedDB. The words you type are not sent to our servers for TTS."
             }
           },
           {
             "@type": "Question",
-            "name": "Which voices can I use?",
+            "name": "Which languages and voices are available?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "English (LJ Speech and Joe) and French (MLS), selected from Piper's commercial-use list. Use preview to hear each voice before generating long text."
+              "text": "You can choose English (US) LJ Speech, English (US) Joe, or French (FR) MLS. These models come from Piper's commercial-use voice list. Use the preview control to hear a short sample before generating a long passage."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I download the audio as a file?",
+            "name": "What audio format do I get when I download?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. After generation finishes, use Download WAV to save a 16-bit PCM WAV file named speech.wav."
+              "text": "The Download WAV button saves a 16-bit PCM WAV file named speech.wav after synthesis completes. Most video editors, podcast tools, and phones open WAV without extra conversion."
             }
           },
           {
             "@type": "Question",
-            "name": "Do I need an account or API key?",
+            "name": "How fast or slow can the reader go?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No sign-up is required. The tool is free to use in a modern browser with JavaScript enabled."
+              "text": "The speed slider runs from 0.5× (slower, clearer) to 2.0× (faster). If you change speed or switch voices after generating, press Generate again so the audio matches your new settings."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I use the WAV in commercial projects?",
+            "name": "Is there a sign-up, quota, or API key?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "It depends on the voice license and your use case. See the About page and Piper commercial-use documentation before publishing paid or monetized content."
+              "text": "No registration is required. The page is free to use in a modern browser with JavaScript enabled. Very long pasted text is split into sentence-sized chunks so playback can start before the entire passage is finished."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "May I use the audio in paid or commercial work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Each voice carries its own license (public domain, CC0, or CC BY for MLS French). Read the About page for attribution notes before you monetize a video, course, or product that includes exported audio."
             }
           }
         ]
