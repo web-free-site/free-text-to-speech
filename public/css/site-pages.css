@@ -34,7 +34,9 @@ header .wrap, main.wrap, footer .wrap {
   max-width: 48rem;
   margin: 0 auto;
 }
-header h1 { margin: 0; font-size: 1.25rem; }
+header .site-title { margin: 0; font-size: 1.25rem; font-weight: 700; }
+header .site-title a { color: inherit; text-decoration: none; }
+header .site-title a:hover { text-decoration: underline; }
 header p { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.9rem; }
 main.wrap { padding: 2rem 1.25rem 3rem; }
 main h1 { font-size: 1.75rem; margin-top: 0; }

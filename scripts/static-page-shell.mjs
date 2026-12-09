@@ -38,7 +38,7 @@ export function pageHtml({ title, description, path, bodyHtml, extraJsonLd = '' 
 <body>
   <header class="site-header">
     <div class="wrap">
-      <h1><a href="/">Free Text to Speech</a></h1>
+      <p class="site-title"><a href="/">Free Text to Speech</a></p>
       <p>Neural text-to-speech in your browser — private, free, no account.</p>
     </div>
   </header>

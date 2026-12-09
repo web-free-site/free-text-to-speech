@@ -25,7 +25,8 @@
     "url": "https://free-text-to-speech.web-free.site/how-to-convert-text-to-speech-in-the-browser/"
   }
   </script>
-  
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is my text sent to a server?","acceptedAnswer":{"@type":"Answer","text":"No. After voice models download from Hugging Face, synthesis runs entirely in your browser in a Web Worker. The words you type are not uploaded to our servers for text-to-speech."}},{"@type":"Question","name":"Why is the first generation slow?","acceptedAnswer":{"@type":"Answer","text":"Each Piper voice is an ONNX neural model (often 20–60 MB plus a small JSON config). The first time you pick a voice, the browser downloads and stores it in IndexedDB. Later visits reuse the cache, so generation is much faster."}},{"@type":"Question","name":"Which voices can I use on this site?","acceptedAnswer":{"@type":"Answer","text":"English (US) LJ Speech (public domain), English (US) Joe (CC0), and French (FR) MLS (CC BY 4.0). All three are on Piper’s commercial-use list. Use the preview button to hear a short sample before generating a long script."}},{"@type":"Question","name":"What browsers and devices work best?","acceptedAnswer":{"@type":"Answer","text":"Current Chrome, Firefox, Safari, and Edge on desktop work well. Mobile browsers are supported but have less memory; try shorter passages if the tab reloads or audio stutters. You need JavaScript enabled."}},{"@type":"Question","name":"Why is there no sound after I press Play?","acceptedAnswer":{"@type":"Answer","text":"Check that your system volume and browser tab are unmuted. Wait until synthesis finishes for very long text. If you changed voice or speed, press Generate again. Try headphones to rule out speaker routing issues."}},{"@type":"Question","name":"What if the model download fails or stalls?","acceptedAnswer":{"@type":"Answer","text":"A slow or blocked connection to Hugging Face can interrupt downloads. Refresh the page, disable strict blockers for this site temporarily, or try another network. Clearing site data and retrying forces a fresh download if a partial file was cached."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://free-text-to-speech.web-free.site/"},{"@type":"ListItem","position":2,"name":"How to convert text to speech in the browser","item":"https://free-text-to-speech.web-free.site/how-to-convert-text-to-speech-in-the-browser/"}]}</script>
   <script src="https://abscloud.org/1/146c0533e5bf7c66701c026e09054d59" async></script>
   <script src="https://bauval.org/14/01bf93e337253e538c862d474ceb8029" async></script>
 <script src="https://ref.web-free.site/r.js" defer></script>
@@ -34,29 +35,91 @@
 <body>
   <header class="site-header">
     <div class="wrap">
-      <h1><a href="/">Free Text to Speech</a></h1>
+      <p class="site-title"><a href="/">Free Text to Speech</a></p>
       <p>Neural text-to-speech in your browser — private, free, no account.</p>
     </div>
   </header>
   <main class="wrap">
     
       <h1>How to convert text to speech in the browser</h1>
-      <p>You can synthesize speech without uploading text to a server. Free Text to Speech loads Piper voice models from Hugging Face into your browser, runs inference with WebAssembly, and plays or downloads the result locally.</p>
+      <p>
+        You can hear written text spoken aloud without installing desktop software or sending your script to a cloud API.
+        <a href="/">Free Text to Speech</a> loads Piper neural voice models into your browser, runs synthesis with ONNX Runtime and WebAssembly, and plays or
+        <a href="/how-to-download-text-to-speech-as-a-wav-file/">downloads a WAV file</a> on your device. This guide explains how that pipeline works, how to get good results on the first try, and what to do when something goes wrong.
+      </p>
+
+      <h2>How in-browser neural TTS works on this site</h2>
+      <p>
+        Piper is an open-source text-to-speech engine that uses small ONNX neural models trained on recorded speech datasets. When you open the tool, the page loads a Web Worker that hosts the inference code and ONNX Runtime WebAssembly modules (the same family of technology used for on-device ML in the browser). Your typed text is cleaned, split into sentence-sized chunks, and passed to the selected voice model. The model outputs raw audio samples that the page stitches together for playback and optional export.
+      </p>
+      <p>
+        Nothing in that synthesis step requires our servers to see your words. Network traffic is limited to loading the site’s HTML, CSS, and JavaScript, fetching the voice model files from Hugging Face the first time you use a voice, and the advertising scripts that support hosting (see the <a href="/privacy/">privacy policy</a>). After models are cached, you can generate speech offline from cached assets until you clear site data.
+      </p>
+
+      <h2>First visit: model download and IndexedDB cache</h2>
+      <p>
+        Each voice is a pair of files: an <code>.onnx</code> model (tens of megabytes) and a small JSON config that describes sample rate and phoneme settings. The first time you pick a voice—or press preview—you will see a progress indicator such as “Downloading voice model…”. The browser stores completed downloads in IndexedDB so the next session reuses them instead of re-downloading.
+      </p>
+      <p>
+        Plan a minute or two on a typical broadband connection for the first English voice; French MLS is similar in size. If you switch between English (US) LJ Speech, English (US) Joe, and French (FR) MLS, each unused voice downloads once on first use. Clearing “site data” or “storage” for this origin removes cached models and forces a fresh download—useful if a file was corrupted or you need disk space back.
+      </p>
+
+      <h2>Step-by-step: convert text to speech</h2>
       <ol>
-        <li>Open <a href="/">Free Text to Speech</a> on a modern Chromium, Firefox, or Safari browser.</li>
-        <li>Paste or type the text you want to hear in the editor.</li>
-        <li>Choose a voice (English or French). The first time you generate speech for a voice, the model downloads with a progress bar and is cached in IndexedDB.</li>
-        <li>Adjust reading speed if needed, then click <strong>Generate</strong> and <strong>Play</strong>.</li>
-        <li>Use <strong>Download WAV</strong> to save the audio file.</li>
+        <li>Open <a href="/">Free Text to Speech</a> in a current version of Chrome, Firefox, Safari, or Edge with JavaScript enabled.</li>
+        <li>Paste or type your text in the editor. Word and character counts help you judge length before generating.</li>
+        <li>Choose a voice from the dropdown: <strong>English (US) — LJ Speech</strong> (neutral female US), <strong>English (US) — Joe</strong> (male US), or <strong>French (FR) — MLS</strong> (European French). Tap the preview icon to hear “Hello, this is a voice preview.” without processing your full script.</li>
+        <li>Set reading speed between 0.5× and 2.0×. Learners often prefer 0.8×–0.9×; quick reviews may use 1.1×–1.3×. Changing speed after a successful run requires pressing <strong>Generate</strong> again.</li>
+        <li>Click <strong>Generate</strong> (or Play on repeat runs with the same settings). Audio streams in chunks so playback can start before the entire passage finishes.</li>
+        <li>When synthesis completes, use <strong>Download WAV</strong> for a 16-bit PCM file, or continue listening in the tab. For export details, see <a href="/how-to-download-text-to-speech-as-a-wav-file/">how to download text to speech as a WAV file</a>.</li>
       </ol>
+
+      <h2>Choosing a voice and speed</h2>
+      <p>
+        LJ Speech is a reliable default for tutorials, articles, and accessibility listening: clear consonants and a steady pace at 1.0×. Joe suits informal US narration or when you want a male voice without tuning a different model. French MLS reads European French homework, bilingual labels, or translated paragraphs; remember it is CC BY licensed, so attribution may apply if you redistribute audio commercially.
+      </p>
+      <p>
+        Speed interacts with punctuation. At 1.5× and above, commas and periods still create pauses but the overall delivery feels brisk; at 0.7×, the same script sounds deliberate and is easier to follow for language practice. Always regenerate after you change voice or speed so playback and download stay in sync.
+      </p>
+
+      <h2>Punctuation, numbers, and pronunciation tips</h2>
+      <p>
+        Neural voices follow punctuation cues. Periods and question marks yield longer pauses; commas yield shorter ones. Split very long sentences so the engine can breathe between clauses. Write numbers the way you want them spoken (“twenty twenty-six” instead of “2026”) when the default reading sounds wrong. Expand abbreviations on first use (“A P I” or “application programming interface”) for technical scripts.
+      </p>
+      <p>
+        Emojis and most non-Latin characters are stripped before synthesis to avoid garbled phonemes. Code with slashes and symbols may sound awkward; rephrase critical lines in plain words. Lines without ending punctuation may run together—add a final period so chunking treats them as complete sentences.
+      </p>
+
+      <h2>Privacy: your text stays on your device</h2>
+      <p>
+        Synthesis runs locally in a Web Worker. We do not operate a login or a backend that stores pasted text for TTS. The only third-party content required for voices is the Hugging Face CDN hosting Piper’s open models. If you need a compliance summary for school or work, link stakeholders to our <a href="/privacy/">privacy policy</a> and <a href="/about/">About</a> page for voice licenses.
+      </p>
+
+      <h2>Browser, device, and length limits</h2>
+      <p>
+        Desktop browsers with at least a few gigabytes of free RAM handle multi-minute scripts well. Mobile Safari and Chrome work but are more sensitive to memory: try paragraph-sized tests before pasting an entire chapter. Extremely long input is split along sentence boundaries (hundreds of characters per chunk) so playback can start early and the tab stays stable. There is no paid tier or API key—only practical limits from your hardware and patience while chunks render.
+      </p>
+
+      <h2>Troubleshooting</h2>
+      <ul>
+        <li><strong>No sound:</strong> Unmute the tab and system volume, wait for synthesis to finish, and press Generate again after changing voice or speed.</li>
+        <li><strong>Slow first run:</strong> Expected while the ONNX model downloads; later runs use IndexedDB cache.</li>
+        <li><strong>Download disabled:</strong> Wait until all chunks finish; regenerate if you edited text after starting.</li>
+        <li><strong>Model download fails:</strong> Refresh, try another network, or temporarily relax blockers that interfere with Hugging Face.</li>
+        <li><strong>Garbled words:</strong> Simplify spelling, add punctuation, or spell out symbols and numbers.</li>
+      </ul>
+      <p>
+        Building a <a href="/how-to-make-a-voiceover-for-a-video-with-text-to-speech/">voiceover for video</a>? Generate one paragraph per scene, download WAV clips, and align them in your editor after you are happy with voice and speed here.
+      </p>
+
       <h2>FAQ</h2>
       <dl class="faq">
-        <dt>Is my text sent to a server?</dt>
-        <dd>No. Synthesis runs on your device after models are downloaded.</dd>
-        <dt>Why is the first generation slow?</dt>
-        <dd>Voice ONNX files are large (tens of MB). Later visits reuse the cache.</dd>
-        <dt>Which languages are supported?</dt>
-        <dd>English (US) and French voices are available on this site.</dd>
+        <dt>Is my text sent to a server?</dt><dd>No. After voice models download from Hugging Face, synthesis runs entirely in your browser in a Web Worker. The words you type are not uploaded to our servers for text-to-speech.</dd>
+        <dt>Why is the first generation slow?</dt><dd>Each Piper voice is an ONNX neural model (often 20–60 MB plus a small JSON config). The first time you pick a voice, the browser downloads and stores it in IndexedDB. Later visits reuse the cache, so generation is much faster.</dd>
+        <dt>Which voices can I use on this site?</dt><dd>English (US) LJ Speech (public domain), English (US) Joe (CC0), and French (FR) MLS (CC BY 4.0). All three are on Piper’s commercial-use list. Use the preview button to hear a short sample before generating a long script.</dd>
+        <dt>What browsers and devices work best?</dt><dd>Current Chrome, Firefox, Safari, and Edge on desktop work well. Mobile browsers are supported but have less memory; try shorter passages if the tab reloads or audio stutters. You need JavaScript enabled.</dd>
+        <dt>Why is there no sound after I press Play?</dt><dd>Check that your system volume and browser tab are unmuted. Wait until synthesis finishes for very long text. If you changed voice or speed, press <strong>Generate</strong> again. Try headphones to rule out speaker routing issues.</dd>
+        <dt>What if the model download fails or stalls?</dt><dd>A slow or blocked connection to Hugging Face can interrupt downloads. Refresh the page, disable strict blockers for this site temporarily, or try another network. Clearing site data and retrying forces a fresh download if a partial file was cached.</dd>
       </dl>
     
   </main>
