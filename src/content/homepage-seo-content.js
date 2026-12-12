@@ -114,6 +114,8 @@ export const GUIDE_BODY_HTML = `
 <p>
   A fuller walkthrough with troubleshooting notes lives in
   <a href="/how-to-convert-text-to-speech-in-the-browser/">how to convert text to speech in the browser</a>.
+  If you need a smaller file for a phone or podcast app, see
+  <a href="/how-to-convert-text-to-mp3-for-free/">how to convert text to MP3 for free</a> (WAV first, then a free browser converter).
 </p>
 
 <h3>Choosing a voice and speed that fit your task</h3>

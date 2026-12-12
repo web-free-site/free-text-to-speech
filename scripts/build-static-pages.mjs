@@ -141,6 +141,45 @@ const wavGuideFaqs = [
   },
 ];
 
+const mp3GuideFaqs = [
+  {
+    q: 'Does Free Text to Speech download MP3 files directly?',
+    a: 'No. The home tool synthesizes speech in your browser with Piper voices and exports 16-bit PCM WAV (speech.wav). MP3 is a separate compression step you can do for free in the browser after you have the WAV.',
+    aHtml:
+      'No. The <a href="/">home tool</a> synthesizes speech in your browser with Piper voices and exports 16-bit PCM WAV (<code>speech.wav</code>). MP3 is a separate compression step you can do for free in the browser after you have the WAV.',
+  },
+  {
+    q: 'Is converting text to MP3 with this workflow completely free?',
+    a: 'Yes. Speech generation on this site and WAV-to-MP3 conversion on Free Audio Converter are free browser tools with no account required. Your only costs are normal internet use and local storage for voice models cached on your device.',
+    aHtml:
+      'Yes. Speech generation on this site and WAV-to-MP3 conversion on <a href="https://free-audio-converter.web-free.site/wav-to-mp3" rel="noopener">Free Audio Converter</a> are free browser tools with no account required. Your only costs are normal internet use and local storage for voice models cached on your device.',
+  },
+  {
+    q: 'What MP3 bitrate should I use for spoken word?',
+    a: 'For clear narration, 96–128 kbps mono MP3 is usually enough. Use 128–192 kbps if you hear artifacts on sibilants or if you mixed light background music under the voice. Keep the WAV master until you are finished editing.',
+    aHtml:
+      'For clear narration, <strong>96–128 kbps</strong> mono MP3 is usually enough. Use <strong>128–192 kbps</strong> if you hear artifacts on sibilants or if you mixed light background music under the voice. Keep the WAV master until you are finished editing.',
+  },
+  {
+    q: 'Is my text uploaded to a server for text-to-speech?',
+    a: 'No. After Piper voice models download from Hugging Face, synthesis runs locally in a Web Worker. The pasted text is not sent to our servers for TTS. The optional WAV-to-MP3 step on Free Audio Converter also runs in your browser.',
+    aHtml:
+      'No. After Piper voice models download from Hugging Face, synthesis runs locally in a Web Worker. The pasted text is not sent to our servers for TTS. The optional WAV-to-MP3 step on <a href="https://free-audio-converter.web-free.site/wav-to-mp3" rel="noopener">Free Audio Converter</a> also runs in your browser.',
+  },
+  {
+    q: 'Why is the first generation slower than later ones?',
+    a: 'Each voice is an ONNX model (often 20–60 MB plus a JSON config). The browser downloads it once, stores it in IndexedDB, and reuses it on return visits. Plan a short wait on first use; later MP3 batches feel much snappier.',
+    aHtml:
+      'Each voice is an ONNX model (often 20–60 MB plus a JSON config). The browser downloads it once, stores it in IndexedDB, and reuses it on return visits. Plan a short wait on first use; later MP3 batches feel much snappier.',
+  },
+  {
+    q: 'Can I listen to the MP3 on my phone?',
+    a: 'Yes. After you save the MP3 from the converter, transfer it like any other audio file (cloud drive, messaging app, or cable sync). MP3 is widely supported on iOS and Android music players compared with large uncompressed WAV files.',
+    aHtml:
+      'Yes. After you save the MP3 from the converter, transfer it like any other audio file (cloud drive, messaging app, or cable sync). MP3 is widely supported on iOS and Android music players compared with large uncompressed WAV files.',
+  },
+];
+
 const voiceoverGuideFaqs = [
   {
     q: 'Is my script uploaded?',
@@ -264,6 +303,8 @@ const pages = [
         Building a <a href="/how-to-make-a-voiceover-for-a-video-with-text-to-speech/">voiceover for video</a>? Generate one paragraph per scene, download WAV clips, and align them in your editor after you are happy with voice and speed here.
       </p>
 
+      <p>Related guides: <a href="/how-to-download-text-to-speech-as-a-wav-file/">how to download text to speech as a WAV file</a>, <a href="/how-to-convert-text-to-mp3-for-free/">how to convert text to MP3 for free</a>, and <a href="/how-to-make-a-voiceover-for-a-video-with-text-to-speech/">how to make a voiceover for a video with text to speech</a>.</p>
+
       <h2>FAQ</h2>
       <dl class="faq">
         ${faqHtml(browserGuideFaqs)}
@@ -354,6 +395,8 @@ const pages = [
         <li><strong>Wrong speed or voice in the file:</strong> The download reflects the last successful Generate—adjust controls and run again.</li>
       </ul>
 
+      <p>Related guides: <a href="/how-to-convert-text-to-speech-in-the-browser/">how to convert text to speech in the browser</a>, <a href="/how-to-convert-text-to-mp3-for-free/">how to convert text to MP3 for free</a>, and <a href="/how-to-make-a-voiceover-for-a-video-with-text-to-speech/">how to make a voiceover for a video with text to speech</a>.</p>
+
       <h2>FAQ</h2>
       <dl class="faq">
         ${faqHtml(wavGuideFaqs)}
@@ -435,6 +478,142 @@ const pages = [
       <h2>FAQ</h2>
       <dl class="faq">
         ${faqHtml(voiceoverGuideFaqs)}
+      </dl>
+      <p>Related guides: <a href="/how-to-convert-text-to-speech-in-the-browser/">how to convert text to speech in the browser</a>, <a href="/how-to-download-text-to-speech-as-a-wav-file/">how to download text to speech as a WAV file</a>, and <a href="/how-to-convert-text-to-mp3-for-free/">how to convert text to MP3 for free</a>.</p>
+    `,
+  },
+  {
+    dir: 'how-to-convert-text-to-mp3-for-free',
+    path: '/how-to-convert-text-to-mp3-for-free/',
+    title: 'How to Convert Text to MP3 for Free | Free Text to Speech',
+    description:
+      'Generate speech as WAV in your browser, then convert to MP3 free with a second browser tool. Honest two-step guide with Piper voices—no account.',
+    jsonLd: guideExtraLd(
+      '/how-to-convert-text-to-mp3-for-free/',
+      'How to convert text to MP3 for free',
+      mp3GuideFaqs,
+      scriptJsonLd({
+        '@context': 'https://schema.org',
+        '@type': 'HowTo',
+        name: 'How to convert text to MP3 for free',
+        description:
+          'Generate speech as WAV in your browser, then convert to MP3 free with a second browser tool. Honest two-step guide with Piper voices—no account.',
+        inLanguage: 'en',
+        url: `${SITE}/how-to-convert-text-to-mp3-for-free/`,
+        tool: [
+          { '@type': 'HowToTool', name: 'Free Text to Speech' },
+          { '@type': 'HowToTool', name: 'Free Audio Converter (WAV to MP3)' },
+        ],
+        step: [
+          {
+            '@type': 'HowToStep',
+            position: 1,
+            name: 'Generate speech and download WAV',
+            text: 'Paste text on Free Text to Speech, pick a Piper voice and speed, generate, then download the WAV file.',
+          },
+          {
+            '@type': 'HowToStep',
+            position: 2,
+            name: 'Convert WAV to MP3 in the browser',
+            text: 'Open Free Audio Converter WAV to MP3, upload the WAV, choose a speech-friendly bitrate, and save the MP3.',
+          },
+        ],
+      }),
+    ),
+    body: `
+      <h1>How to convert text to MP3 for free</h1>
+      <p>
+        Many people search for “text to MP3 free” because they want a small audio file they can email, drop into a podcast app, or play on a phone without burning mobile data.
+        <a href="/">Free Text to Speech</a> helps with the first half of that job: it turns written text into natural-sounding speech using Piper neural voices that run entirely in your browser, then downloads a <strong>WAV</strong> file—not MP3 directly.
+        That honesty matters: WAV is uncompressed and ideal for editing; MP3 is compressed and easier to share. This guide walks through a simple, free, two-step workflow to get from typed text to MP3 without paid APIs or desktop installs.
+      </p>
+
+      <h2>What this site does and does not export</h2>
+      <p>
+        On the home tool you paste text, choose English (US) LJ Speech, English (US) Joe, or French (FR) MLS, set speed between 0.5× and 2.0×, and press <strong>Generate</strong>.
+        When synthesis finishes, <strong>Download WAV</strong> saves <code>speech.wav</code>—16-bit PCM audio that every major editor and converter understands.
+        There is no “Export MP3” button here by design: encoding MP3 in the browser adds licensing and quality trade-offs, and a dedicated audio converter handles compression more predictably.
+        If you only need to listen on this page, you can stop after step one; if you need MP3, continue to step two below.
+      </p>
+      <p>
+        New to in-browser synthesis? Read <a href="/how-to-convert-text-to-speech-in-the-browser/">how to convert text to speech in the browser</a> for model downloads, privacy, and troubleshooting.
+        For WAV export details and file sizes, see <a href="/how-to-download-text-to-speech-as-a-wav-file/">how to download text to speech as a WAV file</a>.
+      </p>
+
+      <h2>Step 1: Generate speech and download WAV</h2>
+      <ol>
+        <li>Open <a href="/">Free Text to Speech</a> in Chrome, Firefox, Safari, or Edge with JavaScript enabled.</li>
+        <li>Paste or type your script. For long articles, split into paragraphs—you can generate one MP3 per chapter later.</li>
+        <li>Select a voice and tap preview if you want a quick sample before processing the full text.</li>
+        <li>Set reading speed. Learners often use 0.8×–0.9×; brisk review listening may use 1.1×–1.3×. Regenerate after any voice or speed change.</li>
+        <li>Click <strong>Generate</strong> and wait until all chunks finish. The first time you use a voice, the browser downloads the Piper ONNX model (tens of megabytes) and caches it in IndexedDB; later runs are much faster.</li>
+        <li>Click <strong>Download WAV</strong> and rename the file if you are batching several sections, for example <code>chapter-01.wav</code>.</li>
+      </ol>
+      <p>
+        Your text is processed locally in a Web Worker; we do not operate a backend that stores pasted content for TTS.
+        Network traffic is mostly static site files, Hugging Face model downloads on first use, and advertising scripts described in our <a href="/privacy/">privacy policy</a>.
+      </p>
+
+      <h2>Step 2: Convert WAV to MP3 for free in the browser</h2>
+      <p>
+        After you have <code>speech.wav</code> (or several scene files), open
+        <a href="https://free-audio-converter.web-free.site/wav-to-mp3" rel="noopener">Free Audio Converter — WAV to MP3</a> in the same browser.
+        Upload your WAV, pick an MP3 bitrate suited to speech, and download the smaller file. Processing runs client-side like this site’s TTS step—no account required for basic conversion.
+      </p>
+      <ol>
+        <li>Go to the WAV to MP3 page linked above.</li>
+        <li>Add your downloaded <code>speech.wav</code> (or drag it into the upload area).</li>
+        <li>Choose a bitrate—see the next section for speech-specific suggestions.</li>
+        <li>Start conversion and save the MP3 to your downloads folder or cloud storage.</li>
+        <li>Listen once with headphones before you delete the WAV if this clip is going into a course, podcast, or client deliverable.</li>
+      </ol>
+
+      <h2>WAV versus MP3: when to keep each format</h2>
+      <p>
+        <strong>WAV</strong> stores uncompressed samples. A few minutes of mono speech can be tens of megabytes, but you keep full quality for trimming, normalization, and re-editing in DaVinci Resolve, Audacity, or your phone’s multitrack app.
+        <strong>MP3</strong> uses lossy compression tuned for human hearing; files are often ten times smaller, which helps email attachments, LMS uploads with size caps, and offline listening on cellular data.
+      </p>
+      <p>
+        A practical rule: keep WAV as your master until the project is final, then distribute MP3 copies for listening.
+        If you are lining up narration under video, WAV on the timeline is still the smoother path—your video export will compress audio anyway.
+        For phone-only listening or sharing with classmates, MP3 is the friendlier deliverable.
+      </p>
+
+      <h2>Suggested MP3 bitrates for speech</h2>
+      <p>
+        Spoken word tolerates lower bitrates than music because there are fewer simultaneous instruments masking compression artifacts.
+        Mono MP3 at <strong>96 kbps</strong> is often transparent for plain narration; <strong>128 kbps</strong> is a safe default when you are unsure.
+        If you hear crispy “s” sounds or muddy consonants after conversion, bump to <strong>160–192 kbps</strong> or re-export from the WAV without extra edits in between.
+        Music beds under voice may need the higher end of that range so the mix does not swim when compressed twice.
+      </p>
+
+      <h2>Tips for long texts and natural pauses</h2>
+      <p>
+        Very long pastes are split along sentence boundaries inside the tool so memory stays stable. Help the voice sound human with punctuation: commas shorten pauses, periods and question marks lengthen them.
+        Break giant paragraphs into chunks you generate separately if a tab feels sluggish on mobile hardware.
+        Write numbers the way they should be spoken (“twenty twenty-six” instead of “2026”) and expand abbreviations on first mention when clarity matters.
+        If one sentence mispronounces a brand name, tweak spelling or hyphenation and regenerate only that paragraph before you convert the WAV batch to MP3.
+      </p>
+
+      <h2>Use cases where MP3 helps</h2>
+      <ul>
+        <li><strong>Audiobook and course drafts:</strong> Export chapter WAVs, convert to MP3 for reviewers on phones.</li>
+        <li><strong>Study notes:</strong> Turn readings into small MP3 playlists instead of huge WAV folders.</li>
+        <li><strong>Podcast intros:</strong> Draft openings with Joe or LJ Speech, then compress for upload limits.</li>
+        <li><strong>Phone listening:</strong> Share MP3s when cellular data or storage makes WAV impractical.</li>
+      </ul>
+
+      <h2>Privacy, caching, and limitations</h2>
+      <p>
+        Speech synthesis runs on your device after voice models are fetched from Hugging Face and cached locally; pasted text is not uploaded to our servers for TTS.
+        The WAV-to-MP3 step uses <a href="https://free-audio-converter.web-free.site/wav-to-mp3" rel="noopener">Free Audio Converter</a>, another browser utility—review its privacy notes for sensitive scripts.
+        Only the Piper voices on the <a href="/about/">About</a> page are available; French MLS may require CC BY attribution for commercial redistribution.
+        First-load model downloads need a stable connection, and very long single pastes are slower on phones—paragraph-sized generation stays most reliable.
+      </p>
+
+      <h2>FAQ</h2>
+      <dl class="faq">
+        ${faqHtml(mp3GuideFaqs)}
       </dl>
       <p>Related guides: <a href="/how-to-convert-text-to-speech-in-the-browser/">how to convert text to speech in the browser</a> and <a href="/how-to-download-text-to-speech-as-a-wav-file/">how to download text to speech as a WAV file</a>.</p>
     `,
