@@ -180,6 +180,45 @@ const mp3GuideFaqs = [
   },
 ];
 
+const proofreadGuideFaqs = [
+  {
+    q: 'Can text to speech help me proofread an essay or email?',
+    a: 'Yes. Hearing your draft read aloud forces a slower pass than skimming on screen. Missing words, doubled phrases, awkward rhythm, and some typos stand out when a neutral voice reads exactly what is on the page—not what your brain assumes you wrote.',
+    aHtml:
+      'Yes. Hearing your draft read aloud forces a slower pass than skimming on screen. Missing words, doubled phrases, awkward rhythm, and some typos stand out when a neutral voice reads exactly what is on the page—not what your brain assumes you wrote.',
+  },
+  {
+    q: 'Is it free to read my writing aloud in the browser?',
+    a: 'Yes. Free Text to Speech runs in your browser with Piper neural voices at no charge and no account. Paste your text, generate speech, and listen on the page; optional WAV download is free if you want to proof on headphones away from the desk.',
+    aHtml:
+      'Yes. <a href="/">Free Text to Speech</a> runs in your browser with Piper neural voices at no charge and no account. Paste your text, generate speech, and listen on the page; optional WAV download is free if you want to proof on headphones away from the desk.',
+  },
+  {
+    q: 'What mistakes does listening catch that silent reading misses?',
+    a: 'Repeated words (“the the”), skipped articles, homophone typos that still look valid (“their” versus “there”), clunky sentences that run too long, and missing punctuation that causes two ideas to blur together. You also notice when a paragraph sounds flat or out of order even if the grammar is technically fine.',
+    aHtml:
+      'Repeated words (“the the”), skipped articles, homophone typos that still look valid (“their” versus “there”), clunky sentences that run too long, and missing punctuation that causes two ideas to blur together. You also notice when a paragraph sounds flat or out of order even if the grammar is technically fine.',
+  },
+  {
+    q: 'Is my text uploaded to a server for proofreading playback?',
+    a: 'No. After Piper voice models download from Hugging Face, synthesis runs locally in a Web Worker. The words you paste are not sent to our servers for text-to-speech. Network use is mostly static files, model CDN traffic on first voice use, and advertising scripts described in our privacy policy.',
+    aHtml:
+      'No. After Piper voice models download from Hugging Face, synthesis runs locally in a Web Worker. The words you paste are not sent to our servers for text-to-speech. Network use is mostly static files, model CDN traffic on first voice use, and advertising scripts described in our <a href="/privacy/">privacy policy</a>.',
+  },
+  {
+    q: 'What reading speed works best for proofreading?',
+    a: 'Start near 0.85×–1.0× so you can follow along without rushing. Drop to 0.7×–0.8× for dense dissertations or if English is not your first language. Use 1.1×–1.2× only for a second pass when you already fixed major issues and want a brisk rhythm check.',
+    aHtml:
+      'Start near <strong>0.85×–1.0×</strong> so you can follow along without rushing. Drop to <strong>0.7×–0.8×</strong> for dense dissertations or if English is not your first language. Use <strong>1.1×–1.2×</strong> only for a second pass when you already fixed major issues and want a brisk rhythm check.',
+  },
+  {
+    q: 'Does text to speech replace a grammar checker or human editor?',
+    a: 'No. TTS reads your words as written; it does not flag subject-verb agreement, cite sources, or judge tone for your audience. It also mispronounces some names, acronyms, and field jargon. Use listening as one editing pass, then run a grammar tool or peer review for rules and facts you cannot hear.',
+    aHtml:
+      'No. TTS reads your words as written; it does not flag subject-verb agreement, cite sources, or judge tone for your audience. It also mispronounces some names, acronyms, and field jargon. Use listening as one editing pass, then run a grammar tool or peer review for rules and facts you cannot hear.',
+  },
+];
+
 const voiceoverGuideFaqs = [
   {
     q: 'Is my script uploaded?',
@@ -303,7 +342,7 @@ const pages = [
         Building a <a href="/how-to-make-a-voiceover-for-a-video-with-text-to-speech/">voiceover for video</a>? Generate one paragraph per scene, download WAV clips, and align them in your editor after you are happy with voice and speed here.
       </p>
 
-      <p>Related guides: <a href="/how-to-download-text-to-speech-as-a-wav-file/">how to download text to speech as a WAV file</a>, <a href="/how-to-convert-text-to-mp3-for-free/">how to convert text to MP3 for free</a>, and <a href="/how-to-make-a-voiceover-for-a-video-with-text-to-speech/">how to make a voiceover for a video with text to speech</a>.</p>
+      <p>Related guides: <a href="/how-to-proofread-your-writing-with-text-to-speech/">how to proofread your writing with text to speech</a>, <a href="/how-to-download-text-to-speech-as-a-wav-file/">how to download text to speech as a WAV file</a>, <a href="/how-to-convert-text-to-mp3-for-free/">how to convert text to MP3 for free</a>, and <a href="/how-to-make-a-voiceover-for-a-video-with-text-to-speech/">how to make a voiceover for a video with text to speech</a>.</p>
 
       <h2>FAQ</h2>
       <dl class="faq">
@@ -395,7 +434,7 @@ const pages = [
         <li><strong>Wrong speed or voice in the file:</strong> The download reflects the last successful Generate—adjust controls and run again.</li>
       </ul>
 
-      <p>Related guides: <a href="/how-to-convert-text-to-speech-in-the-browser/">how to convert text to speech in the browser</a>, <a href="/how-to-convert-text-to-mp3-for-free/">how to convert text to MP3 for free</a>, and <a href="/how-to-make-a-voiceover-for-a-video-with-text-to-speech/">how to make a voiceover for a video with text to speech</a>.</p>
+      <p>Related guides: <a href="/how-to-proofread-your-writing-with-text-to-speech/">how to proofread your writing with text to speech</a>, <a href="/how-to-convert-text-to-speech-in-the-browser/">how to convert text to speech in the browser</a>, <a href="/how-to-convert-text-to-mp3-for-free/">how to convert text to MP3 for free</a>, and <a href="/how-to-make-a-voiceover-for-a-video-with-text-to-speech/">how to make a voiceover for a video with text to speech</a>.</p>
 
       <h2>FAQ</h2>
       <dl class="faq">
@@ -479,7 +518,7 @@ const pages = [
       <dl class="faq">
         ${faqHtml(voiceoverGuideFaqs)}
       </dl>
-      <p>Related guides: <a href="/how-to-convert-text-to-speech-in-the-browser/">how to convert text to speech in the browser</a>, <a href="/how-to-download-text-to-speech-as-a-wav-file/">how to download text to speech as a WAV file</a>, and <a href="/how-to-convert-text-to-mp3-for-free/">how to convert text to MP3 for free</a>.</p>
+      <p>Related guides: <a href="/how-to-proofread-your-writing-with-text-to-speech/">how to proofread your writing with text to speech</a>, <a href="/how-to-convert-text-to-speech-in-the-browser/">how to convert text to speech in the browser</a>, <a href="/how-to-download-text-to-speech-as-a-wav-file/">how to download text to speech as a WAV file</a>, and <a href="/how-to-convert-text-to-mp3-for-free/">how to convert text to MP3 for free</a>.</p>
     `,
   },
   {
@@ -615,7 +654,182 @@ const pages = [
       <dl class="faq">
         ${faqHtml(mp3GuideFaqs)}
       </dl>
-      <p>Related guides: <a href="/how-to-convert-text-to-speech-in-the-browser/">how to convert text to speech in the browser</a> and <a href="/how-to-download-text-to-speech-as-a-wav-file/">how to download text to speech as a WAV file</a>.</p>
+      <p>Related guides: <a href="/how-to-proofread-your-writing-with-text-to-speech/">how to proofread your writing with text to speech</a>, <a href="/how-to-convert-text-to-speech-in-the-browser/">how to convert text to speech in the browser</a>, <a href="/how-to-download-text-to-speech-as-a-wav-file/">how to download text to speech as a WAV file</a>, and <a href="/how-to-make-a-voiceover-for-a-video-with-text-to-speech/">how to make a voiceover for a video with text to speech</a>.</p>
+    `,
+  },
+  {
+    dir: 'how-to-proofread-your-writing-with-text-to-speech',
+    path: '/how-to-proofread-your-writing-with-text-to-speech/',
+    title: 'How to Proofread Your Writing with Text to Speech (Free) | Free Text to Speech',
+    description:
+      'Read your essay, email, article, or CV aloud free in the browser to catch typos, missing words, and awkward sentences. Step-by-step proofreading-by-listening workflow.',
+    jsonLd: guideExtraLd(
+      '/how-to-proofread-your-writing-with-text-to-speech/',
+      'How to proofread your writing with text to speech',
+      proofreadGuideFaqs,
+      scriptJsonLd({
+        '@context': 'https://schema.org',
+        '@type': 'HowTo',
+        name: 'How to proofread your writing with text to speech',
+        description:
+          'Read your essay, email, article, or CV aloud free in the browser to catch typos, missing words, and awkward sentences. Step-by-step proofreading-by-listening workflow.',
+        inLanguage: 'en',
+        url: `${SITE}/how-to-proofread-your-writing-with-text-to-speech/`,
+        tool: [{ '@type': 'HowToTool', name: 'Free Text to Speech' }],
+        step: [
+          {
+            '@type': 'HowToStep',
+            position: 1,
+            name: 'Paste your draft and choose a voice',
+            text: 'Open Free Text to Speech, paste one section of your writing, and select English (US) LJ Speech or Joe (or French MLS for French text).',
+          },
+          {
+            '@type': 'HowToStep',
+            position: 2,
+            name: 'Set a proofreading speed',
+            text: 'Move the speed slider to about 0.85×–1.0× for a first pass, or slower for dense academic prose.',
+          },
+          {
+            '@type': 'HowToStep',
+            position: 3,
+            name: 'Generate and follow along',
+            text: 'Press Generate, read the on-screen text while you listen, and note typos, repeats, and sentences that sound wrong.',
+          },
+          {
+            '@type': 'HowToStep',
+            position: 4,
+            name: 'Edit and re-listen',
+            text: 'Fix issues in your document, paste the updated section, regenerate, and repeat until the section sounds clean.',
+          },
+        ],
+      }),
+    ),
+    body: `
+      <h1>How to proofread your writing with text to speech</h1>
+      <p>
+        If you want to <strong>read my essay out loud</strong> without recording yourself, or you are searching for <strong>text to speech proofreading</strong> that costs nothing, you can use the browser as a second pair of ears.
+        Professional editors and teachers have long recommended reading drafts aloud; a neural voice on <a href="/">Free Text to Speech</a> does the reading while you stay focused on whether each sentence sounds right.
+        This guide is only about editing and proofreading—not exporting MP3, building video voiceovers, or learning the technical side of in-browser synthesis.
+        Those topics have their own walkthroughs linked below.
+      </p>
+
+      <h2>Why listening catches errors that silent reading misses</h2>
+      <p>
+        When you reread your own work on screen, your brain predicts the next word from memory. You see what you <em>meant</em> to write, not always what is there.
+        A text-to-speech voice has no memory of your intent—it vocalizes the characters on the page.
+        That mismatch is useful: a missing “not,” a doubled “and and,” or “form” where you meant “from” often sounds glaring when spoken, even if your eyes glide past them.
+      </p>
+      <p>
+        Listening also exposes rhythm problems. A sentence that looks fine may leave you gasping for breath at 1.0× because three clauses stack up without commas.
+        You hear when transitions are abrupt, when jargon appears twice in a row, or when a paragraph would make more sense in a different order.
+        Text to speech is not magic—it will not teach you style—but it adds a sensory channel that pure visual proofreading lacks.
+      </p>
+
+      <h2>What you need before you start</h2>
+      <p>
+        Use a recent Chrome, Firefox, Safari, or Edge tab with JavaScript enabled.
+        The first time you pick a voice, the browser downloads a Piper ONNX model from Hugging Face (tens of megabytes) and caches it in IndexedDB; later sessions start faster.
+        Headphones help you catch quiet doubled words and sibilants.
+        Have your draft in a separate window or printed copy so you can edit while audio plays.
+        For tool basics—preview, chunking, troubleshooting—see <a href="/how-to-convert-text-to-speech-in-the-browser/">how to convert text to speech in the browser</a>.
+      </p>
+
+      <h2>Step-by-step proofreading workflow</h2>
+      <ol>
+        <li><strong>Open the tool</strong> at <a href="/">Free Text to Speech</a> and paste <em>one section</em> at a time (a single email, one essay section, or one cover-letter paragraph). Long pastes still work, but paragraph-sized chunks keep your attention sharp.</li>
+        <li><strong>Choose a voice.</strong> English (US) LJ Speech is a clear default for essays and articles; English (US) Joe is an alternative male US voice. Use French (FR) MLS only when your draft is in French. Tap preview if you have not used that voice before.</li>
+        <li><strong>Set speed for editing.</strong> Start at <strong>0.85×–1.0×</strong> on the slider (0.5×–2.0× is available). Slower speeds help with dense arguments; slightly faster speeds can work on a second pass once obvious typos are gone.</li>
+        <li><strong>Press Generate</strong> and follow the highlighted flow of audio in the tab. Keep your eyes on the pasted text while you listen—do not multitask the first pass.</li>
+        <li><strong>Mark problems</strong> in your real document: typos, missing words, repeated phrases, punctuation gaps, and sentences to split or merge. Pause playback if your browser allows, or stop and fix before continuing.</li>
+        <li><strong>Update the paste</strong> with your corrections for that section, press <strong>Generate</strong> again (voice or speed changes always need a fresh run), and listen until the section sounds smooth.</li>
+        <li><strong>Repeat section by section</strong> for dissertations, manuals, or newsletters. Consistent voice and speed across sections make comparisons easier.</li>
+      </ol>
+      <p>
+        You do not need to download audio to proofread; playback in the tab is enough.
+        If you want to listen while walking away from the desk, generate a section and use <a href="/how-to-download-text-to-speech-as-a-wav-file/">download as WAV</a>, or see <a href="/how-to-convert-text-to-mp3-for-free/">text to MP3</a> if you need a smaller file for a phone.
+      </p>
+
+      <h2>What to listen for: proofreading checklist</h2>
+      <ul>
+        <li><strong>Typos and wrong words:</strong> homophones, swapped letters, autocorrect surprises.</li>
+        <li><strong>Repeated words:</strong> “the the,” “in in,” or the same adjective twice in one sentence.</li>
+        <li><strong>Missing words:</strong> articles (“a,” “the”), auxiliaries (“have,” “will”), or short prepositions.</li>
+        <li><strong>Punctuation:</strong> comma splices, missing periods, question marks on statements, or walls of text without breaks.</li>
+        <li><strong>Awkward rhythm:</strong> sentences that are too long, lists without parallel structure, or passive chains that hide the subject.</li>
+        <li><strong>Consistency:</strong> the same term spelled two ways, shifting tense, or headings that do not match the body.</li>
+        <li><strong>Facts you can hear but not verify:</strong> TTS will read a wrong date aloud as confidently as a right one—double-check numbers and names separately.</li>
+      </ul>
+
+      <h2>Speed settings for different drafts</h2>
+      <p>
+        <strong>First pass (find errors):</strong> 0.85×–1.0×. You need time to align eyes and ears.
+        <strong>Dense academic prose:</strong> 0.7×–0.8× for literature reviews, methods sections, and long compound sentences.
+        <strong>Emails and cover letters:</strong> 0.9×–1.0×; short texts finish quickly but still benefit from a neutral voice.
+        <strong>Second pass (flow only):</strong> 1.0×–1.2× after typos are fixed, to hear whether the piece moves or drags.
+        If you change speed, regenerate—cached audio does not update automatically.
+      </p>
+
+      <h2>Students: essays, coursework, and dissertations</h2>
+      <p>
+        Before you submit, paste each major section—not the whole thesis in one go unless your laptop handles it comfortably.
+        Listening helps catch formatting debris (citation placeholders left as “[?],” section labels read aloud as body text) and sloppy transitions between paragraphs.
+        It does <em>not</em> check citations, plagiarism, or assignment rubrics; pair this pass with your style guide and any required grammar software your school provides.
+        For group projects, one person can listen while another reads the Google Doc to split attention between sound and layout.
+      </p>
+
+      <h2>Non-native English writers</h2>
+      <p>
+        If you learned English visually, hearing a draft reveals unnatural collocations (“strong rain” instead of “heavy rain”) and article mistakes your eye normalized.
+        Use slower speeds and English (US) LJ Speech or Joe consistently so you compare apples to apples across revisions.
+        When a line sounds wrong but you are unsure why, read it yourself once, then let TTS read it—you will often feel the stress on the wrong syllable or word.
+        This is practice, not judgment: keep a list of phrases the voice handles badly and fix spelling or hyphenation (see limitations below).
+      </p>
+
+      <h2>Emails, CVs, and cover letters</h2>
+      <p>
+        Short high-stakes text benefits disproportionately from listening.
+        Paste the body of an email (not the subject line only) and listen for a harsh tone, missing “please,” or a name spelled wrong in the salutation.
+        For CV bullet points, one paste per role keeps pacing clear; listen for parallel verbs and whether acronyms should be expanded on first mention.
+        Cover letters should sound like one person speaking to another—if the voice trips on a jargon heap, simplify the sentence before sending.
+      </p>
+
+      <h2>Accessibility and dyslexia-friendly editing</h2>
+      <p>
+        Many people with dyslexia or visual fatigue already use read-aloud tools to access content; the same technique works in reverse for authorship.
+        Hearing your text while highlighting on screen can reduce the load of tracking every letter while you judge meaning.
+        This site does not replace assistive technology certified for exams or workplace accommodations, but a free browser pass can be part of a personal editing routine when writing fatigue sets in.
+      </p>
+
+      <h2>Long documents: split by section</h2>
+      <p>
+        The tool splits very long input along sentence boundaries so memory stays stable, but your attention does not.
+        Treat chapters, H2 sections, or email threads as separate listening sessions.
+        Name your mental checklist per section: introduction (thesis clear?), methods (steps in order?), conclusion (no new claims?).
+        Between sections, stand up, reset speed if needed, and avoid paste-and-forget marathons that dull your ear.
+      </p>
+
+      <h2>Privacy while you proofread sensitive drafts</h2>
+      <p>
+        Synthesis runs locally in a Web Worker after voice models are fetched from Hugging Face and cached on your device.
+        We do not operate a backend that receives pasted text for TTS.
+        That matters when drafts include unpublished research, client names, or personal statements—your words are not uploaded for speech generation on our side.
+        Network traffic still includes normal page loads, optional model downloads, and advertising scripts outlined in the <a href="/privacy/">privacy policy</a>.
+        Clear site data if you need to remove cached models from a shared computer.
+      </p>
+
+      <h2>Honest limitations</h2>
+      <p>
+        <strong>No grammar or fact checking:</strong> the voice reads incorrect grammar fluently. Use a dedicated checker or human reviewer for rules, logic, and citations.
+        <strong>Names, acronyms, and jargon:</strong> Piper may mispronounce uncommon proper nouns, read “API” letter by letter or as a word depending on spelling, or stumble on field-specific tokens. Spell phonetically or add hyphens for a cleaner listen, then fix the display spelling in your final document.
+        <strong>Not a replacement for a human editor:</strong> tone, audience fit, and structural arguments need judgment TTS cannot provide.
+        <strong>Hardware limits:</strong> very long single pastes on low-memory phones may stutter; section splits remain the reliable approach.
+      </p>
+
+      <h2>FAQ</h2>
+      <dl class="faq">
+        ${faqHtml(proofreadGuideFaqs)}
+      </dl>
+      <p>Related guides: <a href="/how-to-convert-text-to-speech-in-the-browser/">how to convert text to speech in the browser</a>, <a href="/how-to-download-text-to-speech-as-a-wav-file/">how to download text to speech as a WAV file</a>, <a href="/how-to-convert-text-to-mp3-for-free/">how to convert text to MP3 for free</a>, and <a href="/how-to-make-a-voiceover-for-a-video-with-text-to-speech/">how to make a voiceover for a video with text to speech</a>.</p>
     `,
   },
   {

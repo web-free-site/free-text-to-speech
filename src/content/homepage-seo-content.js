@@ -116,6 +116,8 @@ export const GUIDE_BODY_HTML = `
   <a href="/how-to-convert-text-to-speech-in-the-browser/">how to convert text to speech in the browser</a>.
   If you need a smaller file for a phone or podcast app, see
   <a href="/how-to-convert-text-to-mp3-for-free/">how to convert text to MP3 for free</a> (WAV first, then a free browser converter).
+  For a full editing pass with checklists and speed tips, see
+  <a href="/how-to-proofread-your-writing-with-text-to-speech/">how to proofread your writing with text to speech</a>.
 </p>
 
 <h3>Choosing a voice and speed that fit your task</h3>
@@ -152,7 +154,9 @@ export const GUIDE_BODY_HTML = `
 <ul>
   <li>
     <strong>Proofreading and editing:</strong> Hearing a draft catches repeated words, missing commas,
-    and stiff phrasing that silent reading skips.
+    and stiff phrasing that silent reading skips. See
+    <a href="/how-to-proofread-your-writing-with-text-to-speech/">how to proofread your writing with text to speech</a>
+    for a step-by-step listen-and-edit workflow.
   </li>
   <li>
     <strong>Accessibility:</strong> Listen to articles, syllabus pages, or internal notes when screen

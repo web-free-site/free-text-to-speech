@@ -53,6 +53,7 @@ export function pageHtml({ title, description, path, bodyHtml, extraJsonLd = '' 
         <a href="/how-to-download-text-to-speech-as-a-wav-file/">WAV download</a>
         <a href="/how-to-make-a-voiceover-for-a-video-with-text-to-speech/">Video voiceover</a>
         <a href="/how-to-convert-text-to-mp3-for-free/">Text to MP3</a>
+        <a href="/how-to-proofread-your-writing-with-text-to-speech/">Proofreading</a>
         <a href="/about/">About</a>
         <a href="/contact/">Contact</a>
         <a href="/privacy/">Privacy</a>
